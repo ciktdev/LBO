@@ -1,7 +1,19 @@
+# Zavisnosti i build artefakti
 node_modules/
+dist/
+
+# Lokalna SQLite baza i privremeni WAL/SHM fajlovi
 ino_osiguranje
+ino_osiguranje.db
 ino_osiguranje.db-shm
 ino_osiguranje.db-wal
-dist/
+*.db
+*.db-shm
+*.db-wal
+
+# Logovi i okruženje
 *.log
+npm-debug.log*
 .env
+.DS_Store
+Thumbs.db
