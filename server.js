@@ -5,7 +5,7 @@ const { exec } = require("child_process");
 const express = require("express");
 const multer = require("multer");
 const { XMLParser } = require("fast-xml-parser");
-const Database = require("better-sqlite3");
+const { DatabaseSync } = require("node:sqlite");
 
 const app = express();
 const PORT = 3001;
@@ -15,8 +15,20 @@ const APP_DIR = process.pkg ? path.dirname(process.execPath) : __dirname;
 const DB_PATH = path.join(APP_DIR, "ino_osiguranje.db");
 
 // Automatsko kreiranje baze i tabela pri prvom pokretanju
-const db = new Database(DB_PATH);
-db.pragma("journal_mode = WAL");
+const db = new DatabaseSync(DB_PATH);
+db.exec("PRAGMA journal_mode = WAL;");
+
+// Jednostavan omotač za transakcije (node:sqlite nema db.transaction)
+function runInTransaction(fn) {
+  db.exec("BEGIN");
+  try {
+    fn();
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+}
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS uvezeni_fajlovi (
@@ -90,7 +102,7 @@ app.post("/api/import", upload.array("files"), (req, res) => {
   const skippedFiles = [];
   const processedFiles = [];
 
-  const importTransaction = db.transaction((files) => {
+  const importTransaction = (files) => runInTransaction(() => {
     for (const file of files) {
       const sha256 = crypto.createHash("sha256").update(file.buffer).digest("hex");
       if (checkFileStmt.get(sha256)) {
