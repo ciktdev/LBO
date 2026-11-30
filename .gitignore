@@ -1,0 +1,7 @@
+node_modules/
+ino_osiguranje
+ino_osiguranje.db-shm
+ino_osiguranje.db-wal
+dist/
+*.log
+.env

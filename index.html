@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INO1 Obrasci – Provera osiguranja</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <h1>INO1 Obrasci – Evidencija i provera</h1>
+          <p class="subtitle">Brza provera statusa osiguranja na današnji dan i uvoz XML izvoza</p>
+        </div>
+        <button type="button" id="toggleImportBtn" class="btn btn-secondary" aria-expanded="false">
+          + Uvoz XML fajlova
+        </button>
+      </div>
+
+      <!-- SKLOPLJIVA SEKCIJA ZA UVOZ -->
+      <div id="importPanel" class="import-panel hidden">
+        <div id="dropZone" class="drop-zone">
+          <p>Prevucite jedan ili više XML fajlova ovde ili izaberite sa računara</p>
+          <input type="file" id="xmlFilesInput" accept=".xml,text/xml" multiple hidden />
+          <button type="button" id="selectFilesBtn" class="btn btn-secondary">Izaberi XML fajlove</button>
+        </div>
+
+        <div id="selectedFilesInfo" class="file-list"></div>
+
+        <div class="actions">
+          <button type="button" id="uploadBtn" class="btn btn-primary" disabled>Uvezi u bazu</button>
+        </div>
+
+        <div id="importStatus" class="status-box hidden"></div>
+      </div>
+    </header>
+
+    <!-- GLAVNA SEKCIJA: PRETRAGA -->
+    <section class="card">
+      <h2>Pretraga osiguranika / obrasca</h2>
+      <form id="searchForm" class="search-form">
+        <div class="form-group">
+          <label for="searchColumn">Pretraži po koloni</label>
+          <select id="searchColumn" name="column">
+            <option value="lbo" selected>LBO</option>
+            <option value="broj_obrasca">Broj obrasca</option>
+            <option value="id">ID</option>
+            <option value="filijala">Filijala</option>
+            <option value="drzava_naziv">Država (naziv)</option>
+          </select>
+        </div>
+
+        <div class="form-group form-group-grow">
+          <label for="searchQuery">Unesite vrednost</label>
+          <input
+            type="text"
+            id="searchQuery"
+            name="query"
+            placeholder="npr. 91100736676 ili 96604596450"
+            required
+          />
+        </div>
+
+        <div class="form-group form-group-btn">
+          <button type="submit" class="btn btn-primary">Pretraži</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- REZULTATI PRETRAGE -->
+    <section id="resultsSection" class="card hidden">
+      <div class="results-header">
+        <h2>Rezultati pretrage</h2>
+        <span id="resultsCount" class="badge-neutral">0 zapisa</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Osiguran</th>
+              <th>ID</th>
+              <th>Filijala</th>
+              <th>LBO</th>
+              <th>Broj obrasca</th>
+              <th>Šifra države</th>
+              <th>Država</th>
+              <th>Važi od</th>
+              <th>Važi do</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
